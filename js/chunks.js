@@ -26,7 +26,7 @@ export class ChunkManager {
         gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
         gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
 
-        const stride = FLOATS_PER_VERTEX + 4;
+        const stride = FLOATS_PER_VERTEX * 4;
         gl.enableVertexAttribArray(0);
         gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
         gl.enableVertexAttribArray(1);

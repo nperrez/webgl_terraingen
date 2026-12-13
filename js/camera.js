@@ -14,7 +14,7 @@ export class FlyCamera {
         document.addEventListener('mousemove', (e) => {
             if (document.pointerLockElement !== canvas) return;
             this.yaw += e.movementX * this.sensitivity;
-            this.pitch += e.movementY * this.sensitivity;
+            this.pitch -= e.movementY * this.sensitivity;
 
             const limit = Math.PI / 2 - 0.01;
             this.pitch = Math.max(-limit, Math.min(limit, this.pitch));

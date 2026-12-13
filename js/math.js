@@ -24,13 +24,13 @@ export function lookAt(eye, target, up) {
     xy /= len;
     xz /= len;
 
-    const yx = zy * zx - zz * xy;
+    const yx = zy * xz - zz * xy;
     const yy = zz * xx - zx * xz;
     const yz = zx * xy - zy * xx;
 
     return new Float32Array([
         xx, yx, zx, 0,
-        xy, yy, yz, 0,
+        xy, yy, zy, 0,
         xz, yz, zz, 0,
         -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
         -(yx * eye[0] + yy * eye[1] + yz * eye[2]),

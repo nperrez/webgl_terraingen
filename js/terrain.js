@@ -66,9 +66,9 @@ export function buildChunkIndices() {
     let o = 0;
     for (let j = 0; j < n; j++) {
         for (let i = 0; i < n; i++) {
-            const a = j * n + i;
+            const a = j * (n + 1) + i;
             const b = a + 1;
-            const c = a + n;
+            const c = a + n + 1;
             const d = c + 1;
 
             indices[o++] = a;
