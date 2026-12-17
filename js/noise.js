@@ -30,7 +30,7 @@ function grad(hash, x, y) {
 }
 
 export class PerlinNoise {
-    constructor(seed = 1234) {
+    constructor(seed = 39458) {
         const rnd = mulberry32(seed);
         const p = new Uint8Array(256);
         for (let i = 0; i < 256; i++) {
@@ -64,8 +64,8 @@ export class PerlinNoise {
         return lerp(x1, x2, v);
     }
 
-    fbm(x, y, octaves = 6, lacunarity = 2, persistence = 0.5) {
-        let sum = 0, amplitude = 1, frequency = 1, maxAmp = 0;
+    fbm(x, y, octaves = 8, lacunarity = 2, persistence = 0.5) {
+        let sum = 0, amplitude = 0.5, frequency = 1, maxAmp = 0;
         for (let i = 0; i < octaves; i++) {
             sum += amplitude * this.noise2D(x * frequency, y * frequency);
             maxAmp += amplitude;

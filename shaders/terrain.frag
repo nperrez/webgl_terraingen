@@ -29,10 +29,10 @@ vec3 terrainColor(float h, float slope) {
     }
 
     vec3 c =SAND;
-    c = mix(c, GRASS, smoothstep(uSeaLevel+ 4.0, uSeaLevel + 10.0, h));
-    c = mix(c, FOREST, smoothstep(70.0, 110.0, h));
-    c = mix(c, ROCK, smoothstep(150.0, 190.0, h));
-    c = mix(c, SNOW, smoothstep(220.0, 250.0, h));
+    c = mix(c, GRASS, smoothstep(uSeaLevel+ 4.0, uSeaLevel + 50.0, h));
+    c = mix(c, FOREST, smoothstep(70.0, 180.0, h));
+    c = mix(c, ROCK, smoothstep(200.0, 260.0, h));
+    c = mix(c, SNOW, smoothstep(300.0, 330.0, h));
 
     float rockiness = smoothstep(0.45, 0.7, slope) * (1.0 - smoothstep(230.0, 260.0, h));
     return mix(c, ROCK, rockiness);

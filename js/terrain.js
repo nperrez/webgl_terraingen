@@ -2,16 +2,16 @@ import { PerlinNoise } from "./noise.js";
 
 export const CHUNK_SIZE = 128;
 export const CHUNK_RES = 64;
-export const MAX_HEIGHT = 400;
+export const MAX_HEIGHT = 600;
 export const SEA_LEVEL = 20;
-const NOISE_SCALE = 0.0025;
+const NOISE_SCALE = 0.0010;
 
 const noise = new PerlinNoise(1234);
 
 export function getHeight(x, y) {
     const e = noise.fbm(x * NOISE_SCALE, y * NOISE_SCALE);
     const h01 = Math.min(Math.max(e * 1.2 + 0.5, 0), 1);
-    return Math.pow(h01, 3) * MAX_HEIGHT;
+    return Math.pow(h01, 1) * MAX_HEIGHT;
 }
 
 export const FLOATS_PER_VERTEX = 7;

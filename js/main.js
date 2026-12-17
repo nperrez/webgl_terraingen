@@ -33,7 +33,7 @@ const u = {
 };
 
 const SKY = [0.62, 0.78, 0.92];
-const VIEW_RADIUS = 6;
+const VIEW_RADIUS = 16;
 const VIEW_DISTANCE = VIEW_RADIUS * CHUNK_SIZE;
 
 const camera = new FlyCamera(canvas, [0, getHeight(0, 0) + 120, 0]);
